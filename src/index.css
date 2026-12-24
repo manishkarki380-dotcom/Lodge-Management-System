@@ -1,17 +1,22 @@
 @import "tailwindcss";
 @theme {
-  --color-pine: #1F4D45; --color-pine-dark: #163832; --color-rhodo: #B3294E;
-  --color-paper: #F4F2EC; --color-ink: #20262A; --color-slate2: #6B7378; --color-line: #DAD6CB;
-  --color-ok: #2E7D57; --color-warn: #B7791F;
+  --color-pine: #1F4D45; --color-pine-dark: #123029; --color-pine-soft: #E3EDE9;
+  --color-rhodo: #B3294E; --color-rhodo-soft: #F8E6EB; --color-gold: #C8963E; --color-gold-soft: #F7EEDC;
+  --color-ok: #2E7D57; --color-ok-soft: #E1F0E8; --color-paper: #F6F3EC; --color-ink: #1D2528;
+  --color-slate2: #67716F; --color-line: #E3DFD3;
+  --font-display: "Fraunces", Georgia, serif;
 }
-html,body{background:var(--color-paper);color:var(--color-ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-.btn{min-height:3rem;padding:0 1.1rem;border-radius:.6rem;font-weight:600;background:var(--color-pine);color:#fff}
-.btn:active{background:var(--color-pine-dark)} .btn:disabled{opacity:.5}
-.btn-ghost{background:#fff;color:var(--color-pine);border:1.5px solid var(--color-pine)}
-.btn-danger{background:var(--color-rhodo)}
-.inp{width:100%;min-height:3rem;padding:0 .8rem;border:1.5px solid var(--color-line);border-radius:.6rem;background:#fff}
-.inp:focus{outline:2px solid var(--color-pine);border-color:var(--color-pine)}
-.lbl{display:block;font-size:.85rem;color:var(--color-slate2);margin:.7rem 0 .25rem}
-.card{background:#fff;border:1px solid var(--color-line);border-radius:.7rem;padding:.9rem}
-.receipt{display:none}
-@media print{ body *{visibility:hidden} .receipt,.receipt *{visibility:visible} .receipt{display:block;position:absolute;inset:0;padding:1rem;background:#fff} .no-print{display:none!important} }
+html, body { background: var(--color-paper); color: var(--color-ink); font-family: "DM Sans", system-ui, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.01em }
+h2 { font-size: 1.35rem; font-weight: 600; color: var(--color-pine-dark) } h3 { font-size: 1.05rem; font-weight: 600; color: var(--color-pine-dark) }
+.btn { min-height: 3.25rem; padding: 0 1.2rem; border-radius: 16px; font-weight: 700; color: #fff; background: linear-gradient(160deg, #2A6358, var(--color-pine-dark)); box-shadow: 0 6px 16px -8px rgba(18,48,41,.7); transition: transform .12s }
+.btn:active { transform: scale(.97) } .btn:disabled { opacity: .45; box-shadow: none }
+.btn-ghost { background: var(--color-pine-soft); color: var(--color-pine); box-shadow: none }
+.btn-danger { background: var(--color-rhodo) }
+.inp { width: 100%; min-height: 3.1rem; padding: 0 .9rem; border: 1.5px solid var(--color-line); border-radius: 14px; background: #fff; font-size: 1rem }
+.inp:focus { outline: 3px solid rgba(31,77,69,.18); border-color: var(--color-pine) }
+.lbl { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-slate2); margin: .9rem 0 .35rem }
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 20px; padding: 1rem; box-shadow: 0 1px 2px rgba(20,40,35,.05), 0 14px 28px -20px rgba(20,40,35,.35) }
+.chip { display: inline-block; padding: .15rem .65rem; border-radius: 999px; background: var(--color-pine-soft); color: var(--color-pine); font-size: .75rem; font-weight: 700 }
+.receipt { display: none }
+@media print { body * { visibility: hidden } .receipt, .receipt * { visibility: visible } .receipt { display: block; position: absolute; inset: 0; padding: 1rem; background: #fff } .no-print { display: none !important } }

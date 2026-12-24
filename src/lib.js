@@ -23,4 +23,6 @@ export function useLive(load, tables, deps = []) {
   }, deps)
   return { data, error }
 }
-export const statusColor = { available: 'bg-ok', occupied: 'bg-rhodo', reserved: 'bg-warn', maintenance: 'bg-slate2' }
+export const roomTone = { available: 'bg-ok-soft text-ok', occupied: 'bg-rhodo text-white', reserved: 'bg-gold-soft text-[#8a6417]', maintenance: 'bg-line text-slate2' }
+export const statusBorder = { available: 'border-l-ok', occupied: 'border-l-rhodo', reserved: 'border-l-gold', maintenance: 'border-l-slate2' }
+export const statusColor = { available: 'bg-ok', occupied: 'bg-rhodo', reserved: 'bg-gold', maintenance: 'bg-slate2' }

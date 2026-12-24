@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { sb, ok, useLive, npr, statusColor } from '../lib.js'
+import { sb, ok, useLive, npr, statusColor, statusBorder } from '../lib.js'
 export default function Rooms({ profile }) {
   const { data: rooms } = useLive(() => ok(sb.from('room_status').select('*').order('number')), ['rooms', 'bookings', 'booking_rooms'])
   const [edit, setEdit] = useState(null), [err, setErr] = useState('')
@@ -11,12 +11,12 @@ export default function Rooms({ profile }) {
   }
   const set = (k, v) => setEdit({ ...edit, [k]: v })
   return (<>
-    <div className="flex justify-between items-center mb-3"><h2 className="font-bold text-lg">Rooms</h2>
+    <div className="flex justify-between items-center mb-3"><h2>All rooms</h2>
       <button className="btn" onClick={() => setEdit({ number: '', category: 'Standard', max_occupancy: 2, rate: 1000, under_maintenance: false })}>Add room</button></div>
     <div className="grid grid-cols-2 gap-3">
       {(rooms || []).map(r => (
-        <button key={r.id} onClick={() => setEdit(r)} className="card text-left">
-          <div className="flex justify-between"><b className="text-lg">{r.number}</b>
+        <button key={r.id} onClick={() => setEdit(r)} className={`card text-left border-l-[6px] ${statusBorder[r.status]}`}>
+          <div className="flex justify-between"><b className="font-display text-2xl">{r.number}</b>
             <span className={`${statusColor[r.status]} text-white text-xs px-2 py-1 rounded-full capitalize`}>{r.status}</span></div>
           <div className="text-sm text-slate2">{r.category}, up to {r.max_occupancy}</div><div>{npr(r.rate)} / night</div>
         </button>))}

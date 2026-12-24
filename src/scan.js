@@ -6,34 +6,11 @@ async function toCanvas(file, max = 1600) {
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return c
 }
 
-export async function readQR(file) {
-  const c = await toCanvas(file, 1400)
-  if ('BarcodeDetector' in window) {
-    try { const r = await new BarcodeDetector({ formats: ['qr_code'] }).detect(c); if (r[0]) return r[0].rawValue } catch {}
-  }
-  const { default: jsQR } = await import('jsqr')
-  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height)
-  return jsQR(d.data, d.width, d.height)?.data || null
-}
-
 export async function readText(file, onProgress) {
   const { createWorker } = await import('tesseract.js')
   const w = await createWorker('eng', 1, { logger: m => m.status === 'recognizing text' && onProgress?.(Math.round(m.progress * 100)) })
   const c = await toCanvas(file, 1800)
   const { data } = await w.recognize(c); await w.terminate(); return data.text
-}
-
-const DOC_KEYS = [
-  [/name/i, 'full_name'], [/(citizenship|licen[cs]e|passport|national|nid|document|id)\s*(no|number|#)?/i, 'doc_number'],
-  [/address|permanent|district/i, 'address'], [/phone|mobile|contact|tel/i, 'phone'], [/nationality/i, 'nationality']]
-
-export function parseQR(raw) {
-  const out = {}
-  const put = (k, v) => { const key = DOC_KEYS.find(([re]) => re.test(k)); if (key && v && !out[key[1]]) out[key[1]] = String(v).trim() }
-  try { const j = JSON.parse(raw); if (j && typeof j === 'object') { Object.entries(j).forEach(([k, v]) => typeof v !== 'object' && put(k, v)); return out } } catch {}
-  raw.split(/[\n;|]/).forEach(l => { const m = l.match(/^\s*([^:=]{2,30})[:=]\s*(.+)$/); if (m) put(m[1], m[2]) })
-  if (!Object.keys(out).length && raw.length <= 30 && !/\s/.test(raw)) out.doc_number = raw
-  return out
 }
 
 export function parseMRZ(text) {

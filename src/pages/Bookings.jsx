@@ -19,7 +19,7 @@ export default function Bookings() {
       const bill = b.status === 'checked_out' ? +b.final_bill : +b.estimated_bill
       return (<div key={b.id} className="card mb-3">
         <button className="w-full text-left" onClick={() => setOpen(open === b.id ? null : b.id)}>
-          <div className="flex justify-between"><b>{b.guests?.full_name}</b><span className="text-sm text-slate2">Room {rooms}</span></div>
+          <div className="flex justify-between"><b className="font-display text-lg">{b.guests?.full_name}</b><span className="chip">Room {rooms}</span></div>
           <div className="text-xs text-slate2">{b.reg_no}, in {fmtDT(b.check_in_at)}, out {fmtDT(b.checked_out_at || b.expected_checkout)}</div>
           <div className="text-sm mt-1">Bill {npr(bill)}, paid {npr(paid)}, <b className={bill - paid > 0 ? 'text-rhodo' : 'text-ok'}>balance {npr(bill - paid)}</b></div>
         </button>
