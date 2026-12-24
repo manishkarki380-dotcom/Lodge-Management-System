@@ -14,6 +14,10 @@ Login and roles, realtime dashboard, rooms (add/edit/maintenance), registration 
 walk-ins and reservations, multi-room bookings, check-in/out, extend stay, payments, printable bill, daily/monthly accounts, CSV export, guest search.
 Double booking and over-capacity are blocked inside the database.
 
+## Scanning (Phase 2)
+On Register, take the document photo, then tap Scan QR or Read text (OCR). Fields fill in for staff to check; nothing saves until Confirm.
+Passports (machine-readable lines) and QR codes read best. Nepali-script cards read poorly with OCR, so expect to type some fields. OCR downloads language data on first use, so it needs internet.
+
 ## Next phases
 OCR/QR scanning, room-transfer screen (SQL `transfer_room` already exists), PDF reports, offline queue, audit log, occupancy history.
 Backups: Supabase free plan has none, so use Pro daily backups or a scheduled pg_dump.
