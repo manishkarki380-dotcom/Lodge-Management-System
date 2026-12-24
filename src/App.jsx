@@ -44,10 +44,13 @@ export default function App() {
   const Page = TABS.find(t => t[0] === tab)[3], title = TABS.find(t => t[0] === tab)[1]
   return (
     <div className="min-h-screen max-w-2xl mx-auto">
+      <div className="no-print fixed inset-x-0 bottom-0 -z-10 pointer-events-none" aria-hidden="true">
+        <Peaks className="w-full h-56 text-pine/[.06]" />
+      </div>
       <header className="no-print sticky top-0 z-10 relative overflow-hidden bg-gradient-to-r from-pine to-pine-dark text-white px-4 pt-3 pb-5 rounded-b-3xl shadow-lg">
         <Peaks className="absolute bottom-0 inset-x-0 w-full h-8 text-white/10" />
         <div className="relative flex items-center justify-between">
-          <div><p className="text-[11px] tracking-widest uppercase text-gold font-bold">Himalayan Lodge</p>
+          <div><p className="text-[11px] tracking-widest uppercase text-gold font-bold">Himalayan Hotel</p>
             <h1 className="text-2xl font-semibold leading-tight">{title}</h1></div>
           <button onClick={() => sb.auth.signOut()} className="flex items-center gap-2 text-xs bg-white/10 rounded-full pl-1 pr-3 py-1">
             <span className="size-7 rounded-full bg-gold text-pine-dark font-bold grid place-items-center">{(profile?.full_name || 'S')[0].toUpperCase()}</span>
