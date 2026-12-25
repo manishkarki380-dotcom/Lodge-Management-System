@@ -41,7 +41,6 @@ export default function Register({ go }) {
     e.preventDefault(); setErr('')
     if (!datesOk) return setErr('Checkout must be after check-in.')
     if (!picked.length) return setErr('Choose at least one room.')
-    if (+f.adults + +f.children > cap) return setErr(`The chosen rooms hold ${cap} people at most.`)
     setBusy(true)
     try {
       let path = null
@@ -89,11 +88,12 @@ export default function Register({ go }) {
         <p className="text-xs text-slate2 mt-1">Showing availability for the dates above.</p>
         {roomErr && <p className="text-rhodo text-sm mt-2">Could not load rooms: {roomErr}</p>}
         {rooms && !rooms.length && <p className="text-sm mt-3 p-3 rounded-xl bg-gold-soft">No rooms yet. Add them on the Rooms tab first.</p>}
+        {picked.length > 0 && +f.adults + +f.children > cap && <p className="text-sm mt-3 p-3 rounded-xl bg-gold-soft">That is more than the usual {cap} guests for these rooms. You can still save.</p>}
         <div className="grid grid-cols-3 gap-2.5 mt-3">{(rooms || []).map(r => (
           <button type="button" key={r.id} disabled={r.busy} onClick={() => setPicked(p => p.includes(r.id) ? p.filter(x => x !== r.id) : [...p, r.id])}
             className={`rounded-2xl p-3 text-left border-2 transition ${picked.includes(r.id) ? 'bg-pine text-white border-pine' : r.busy ? 'bg-line/50 border-transparent text-slate2' : 'bg-white border-line'}`}>
             <div className="font-display text-xl font-semibold leading-none">{r.number}</div>
-            <div className="text-[11px] mt-1 opacity-80">{r.busy ? 'Booked' : `${npr(r.rate)} · ${r.max_occupancy} pax`}</div></button>))}</div>
+            <div className="text-[11px] mt-1 opacity-80">{r.busy ? 'Booked' : `${npr(r.rate)} · ${r.max_occupancy} guests`}</div></button>))}</div>
       </section>
       <section className="card">
         <h3>Payment</h3>

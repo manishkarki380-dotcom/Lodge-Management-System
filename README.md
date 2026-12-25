@@ -17,6 +17,9 @@ Double booking and over-capacity are blocked inside the database.
 ## Scanning
 On Register, take the document photo and tap "Read details from photo" (OCR). Fields fill in for staff to check; nothing saves until Confirm. Passports read best; Nepali-script cards read poorly. Needs internet on first use.
 
+## Updating an existing database (v2)
+Run `supabase/migration_v2.sql` once in the Supabase SQL Editor before using this version. New installs get it automatically from `schema.sql`.
+
 ## Next phases
 OCR/QR scanning, room-transfer screen (SQL `transfer_room` already exists), PDF reports, offline queue, audit log, occupancy history.
 Backups: Supabase free plan has none, so use Pro daily backups or a scheduled pg_dump.

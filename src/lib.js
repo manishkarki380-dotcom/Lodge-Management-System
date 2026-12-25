@@ -26,3 +26,10 @@ export function useLive(load, tables, deps = []) {
 export const roomTone = { available: 'bg-ok-soft text-ok', occupied: 'bg-rhodo text-white', reserved: 'bg-gold-soft text-[#8a6417]', maintenance: 'bg-line text-slate2' }
 export const statusBorder = { available: 'border-l-ok', occupied: 'border-l-rhodo', reserved: 'border-l-gold', maintenance: 'border-l-slate2' }
 export const statusColor = { available: 'bg-ok', occupied: 'bg-rhodo', reserved: 'bg-gold', maintenance: 'bg-slate2' }
+export const fmtFull = d => d ? new Date(d).toLocaleString('en-GB', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'
+export const itemsTotal = items => (items || []).reduce((a, i) => a + Number(i.unit_price) * Number(i.quantity), 0)
+// Bill for a booking: closed bills use the final figure (items included); open ones are room estimate + items so far
+export const billOf = b => b.status === 'checked_out' ? Number(b.final_bill || 0) : Number(b.estimated_bill) + itemsTotal(b.booking_items)
+export const roomLines = (b, end) => b.booking_rooms.filter(r => r.active).map(r => {
+  const n = nights(b.check_in_at, end); return { room: r.rooms.number, rate: +r.rate, nights: n, total: +r.rate * n }
+})
