@@ -30,7 +30,7 @@ function Login() {
 }
 
 export default function App() {
-  const [session, setSession] = useState(undefined), [profile, setProfile] = useState(null), [tab, setTab] = useState('home')
+  const [menu, setMenu] = useState(false), [session, setSession] = useState(undefined), [profile, setProfile] = useState(null), [tab, setTab] = useState('home')
   useEffect(() => {
     sb.auth.getSession().then(({ data }) => setSession(data.session))
     const { data: sub } = sb.auth.onAuthStateChange((_, s) => setSession(s))
@@ -47,18 +47,20 @@ export default function App() {
       <div className="no-print fixed inset-x-0 bottom-0 -z-10 pointer-events-none" aria-hidden="true">
         <Peaks className="w-full h-56 text-pine/[.06]" />
       </div>
-      <header className="no-print sticky top-0 z-10 relative overflow-hidden bg-gradient-to-r from-pine to-pine-dark text-white px-4 pt-3 pb-5 rounded-b-3xl shadow-lg">
-        <Peaks className="absolute bottom-0 inset-x-0 w-full h-8 text-white/10" />
+      <header className="no-print relative overflow-hidden bg-gradient-to-r from-pine to-pine-dark text-white px-4 pt-3 pb-4 rounded-b-3xl">
+        <Peaks className="absolute bottom-0 inset-x-0 w-full h-7 text-white/10" />
         <div className="relative flex items-center justify-between">
-          <div><p className="text-[11px] tracking-widest uppercase text-gold font-bold">Himalayan Hotel</p>
-            <h1 className="text-2xl font-semibold leading-tight">{title}</h1></div>
-          <button onClick={() => sb.auth.signOut()} className="flex items-center gap-2 text-xs bg-white/10 rounded-full pl-1 pr-3 py-1">
-            <span className="size-7 rounded-full bg-gold text-pine-dark font-bold grid place-items-center">{(profile?.full_name || 'S')[0].toUpperCase()}</span>
-            <span className="text-left leading-tight">{profile?.full_name || 'Staff'}<br /><span className="opacity-70">{profile?.role || ''} · sign out</span></span>
-          </button>
+          <div><p className="text-[10px] tracking-[.18em] uppercase text-gold font-bold">Himalayan Hotel</p>
+            <h1 className="text-[1.6rem] font-semibold leading-tight">{title}</h1></div>
+          <div className="relative">
+            <button onClick={() => setMenu(!menu)} aria-label="Account" className="size-11 rounded-full bg-gold text-pine-dark font-bold text-lg grid place-items-center">{(profile?.full_name || 'S')[0].toUpperCase()}</button>
+            {menu && <div className="absolute right-0 top-12 z-20 w-52 bg-white text-ink rounded-2xl shadow-xl p-3">
+              <p className="font-semibold">{profile?.full_name || 'Staff'}</p><p className="text-xs text-slate2 mb-2 capitalize">{profile?.role}</p>
+              <button className="btn btn-ghost w-full !min-h-11" onClick={() => sb.auth.signOut()}>Sign out</button></div>}
+          </div>
         </div>
       </header>
-      <main className="p-4 pb-32"><Page profile={profile} go={setTab} /></main>
+      <main className="p-4 pb-36" onClick={() => menu && setMenu(false)}><Page profile={profile} go={setTab} /></main>
       <nav className="no-print fixed bottom-0 inset-x-0 z-10">
         <div className="max-w-2xl mx-auto bg-white rounded-t-3xl grid grid-cols-6 px-1 pt-2 shadow-[0_-10px_30px_-14px_rgba(20,40,35,.35)]" style={{ paddingBottom: 'max(env(safe-area-inset-bottom),.5rem)' }}>
           {TABS.map(([k, label, ic]) => (

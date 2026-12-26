@@ -23,3 +23,8 @@ h2 { font-size: 1.35rem; font-weight: 600; color: var(--color-pine-dark) } h3 { 
 .chip { display: inline-block; padding: .15rem .65rem; border-radius: 999px; background: var(--color-pine-soft); color: var(--color-pine); font-size: .75rem; font-weight: 700 }
 .receipt { display: none }
 @media print { body * { visibility: hidden } .receipt, .receipt * { visibility: visible } .receipt { display: block; position: absolute; inset: 0; padding: 1rem; background: #fff } .no-print { display: none !important } }
+@keyframes slideup { from { transform: translateY(40px); opacity: .6 } to { transform: none; opacity: 1 } }
+.sheet { animation: slideup .22s ease-out }
+button, select, input { touch-action: manipulation }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none }
+details > summary { list-style: none; cursor: pointer } details > summary::-webkit-details-marker { display: none }

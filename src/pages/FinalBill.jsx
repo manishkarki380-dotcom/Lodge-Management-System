@@ -7,7 +7,7 @@ export default function FinalBill({ b, close }) {
   const roomSum = lines.reduce((a, r) => a + r.total, 0), grand = billOf(b)
   const adjust = (done ? grand - itemsTotal(items) : Number(b.estimated_bill)) - roomSum
   const paid = b.payments.reduce((a, p) => a + +p.amount, 0)
-  return (<div className="fixed inset-0 z-30 bg-paper overflow-auto p-3">
+  return (<div className="fixed inset-0 z-[60] bg-paper overflow-auto p-3">
     <div className="receipt max-w-md mx-auto bg-white rounded-3xl shadow-xl overflow-hidden" style={{ display: 'block', position: 'relative' }}>
       <div className="bg-gradient-to-br from-pine to-pine-dark text-white p-6 text-center">
         <p className="text-[11px] tracking-widest uppercase text-gold font-bold">{done ? 'Final bill' : 'Bill so far'}</p>

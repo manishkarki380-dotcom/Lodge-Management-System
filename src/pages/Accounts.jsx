@@ -23,8 +23,8 @@ export default function Accounts() {
         <Fig label="Advance collected" v={data.d.advance} /><Fig label="Total bills generated" v={data.d.bills} />
         <Fig label="Revenue received" v={data.d.revenue} note="Money actually received, advances included once" /><Fig label="Outstanding balances" v={data.out} note="All guests, all dates" />
       </div>
-      <h3 className="font-bold mt-5">Month {month}</h3>
-      <div className="grid grid-cols-3 gap-2 mt-2"><Fig label="Advances" v={data.m.advance} /><Fig label="Bills" v={data.m.bills} /><Fig label="Received" v={data.m.revenue} /></div>
+      <details className="card !p-0 mt-4"><summary className="p-3.5 font-semibold text-pine-dark flex justify-between">This month ({month}) <span className="text-slate2">⌄</span></summary><div className="px-3.5 pb-3.5">
+      <div className="grid grid-cols-1 gap-2"><Fig label="Advances" v={data.m.advance} /><Fig label="Bills" v={data.m.bills} /><Fig label="Received" v={data.m.revenue} /></div></div></details>
       <div className="flex justify-between items-center mt-5"><h3 className="font-bold">Payments on {day}</h3><button className="btn btn-ghost" onClick={csv}>Export CSV</button></div>
       {data.pay.map(p => <div key={p.id} className="card mt-2 flex justify-between text-sm"><span>{fmtDT(p.paid_at)}, {p.bookings?.guests?.full_name} ({p.kind})</span><b>{npr(p.amount)}</b></div>)}
     </>}

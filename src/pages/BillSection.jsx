@@ -50,7 +50,7 @@ export default function BillSection({ b, catalog }) {
     setExtra(d); setSel(d.id); setPrice(String(d.default_price)); setAdding(false); setNn(''); setNp('')
   })
 
-  return (<div className="mt-4 rounded-2xl bg-paper border border-line p-3.5">
+  return (<div className="rounded-2xl bg-white border border-line p-3.5">
     <h3>Bill</h3>
     <div className="mt-2 flex items-start justify-between gap-2">
       <div><div className="font-semibold">Room charges{b.status !== 'checked_out' && <span className="text-xs font-normal text-slate2"> (estimate)</span>}</div>
